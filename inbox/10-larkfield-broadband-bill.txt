@@ -1,0 +1,13 @@
+Document: Monthly broadband bill
+Supplier: Larkfield Broadband (fictional)
+Customer: Elodie Fenwick, 14 Rue de l'Eglise flat 2, Brightwell
+Bill ref: LB-2026-1128
+
+Period: 1 Nov 2026 to 30 Nov 2026
+
+Broadband 500 Mbps .................. £28.00
+Subtotal ............................ £28.00
+VAT at 0% ........................... £0.00
+Total due ........................... £28.00
+
+Pay by 4 Dec 2026.

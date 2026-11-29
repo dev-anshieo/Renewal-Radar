@@ -1,0 +1,15 @@
+{
+  "spend_cap_gbp": 50.0,
+  "hard_limit_gbp": 500.0,
+  "auto_pay_vendors": ["Larkfield Broadband"],
+  "known_domains": {
+    "Larkfield Broadband": ["larkfield-broadband.example.com"],
+    "Northgate Gym": ["northgategym.example.com"],
+    "Marrowby Energy": ["marrowby-energy.test"],
+    "Ashcombe Water": ["ashcombe-water.test"]
+  },
+  "reminder_days_before": 3,
+  "renewal_reminder_days_before": 14,
+  "price_increase_flag_pct": 5.0,
+  "egress_allowlist": ["generativelanguage.googleapis.com"]
+}
