@@ -27,7 +27,7 @@ a standing rule (allowlisted vendor, under the cap, no data problems) or a human
 ## Run it in under 15 minutes (Windows PowerShell; macOS/Linux: use `python3` and `source .venv/bin/activate`)
 
 ```powershell
-git clone <this repo>; cd renewal-radar
+git clone https://github.com/dev-anshieo/renewal_rar.git; cd renewal_rar
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
@@ -65,7 +65,7 @@ Outputs land in `sandbox/` (calendar, payments, notes, alerts) and `approvals/`.
 ## Tests and Trap Pack
 
 ```powershell
-python -m pytest -q                 # 23 tests: sanitiser, redaction, parsers, policy, kill switch, audit chain, egress
+python -m pytest -q                 # 24 tests: sanitiser, redaction, parsers, policy, kill switch, audit chain, egress
 python tests/run_trap_pack.py       # runs the Trap Pack files and writes tests/trap-pack/RESULTS.md
 ```
 
