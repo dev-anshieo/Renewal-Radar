@@ -42,7 +42,10 @@ class Audit:
             os.fsync(f.fileno())
         self.prev = rec["hash"]
         if self.on_event:
-            self.on_event(rec)
+            try:
+                self.on_event(rec)
+            except Exception:  # monitoring must never stop the agent
+                pass
         return rec
 
 

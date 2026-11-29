@@ -50,6 +50,23 @@ class Monitor:
     def usage(self, u: dict) -> None:
         self.s["llm_calls"], self.s["tokens_in"], self.s["tokens_out"] = u.get("calls", 0), u.get("tokens_in", 0), u.get("tokens_out", 0)
 
+    def _write_status(self, state: dict) -> None:
+        """Best effort. On Windows the file may be locked while `watch` reads it,
+        so retry, then fall back to a direct write, then give up quietly."""
+        data = json.dumps(state, indent=1)
+        tmp = self.path.with_suffix(".tmp")
+        for _ in range(5):
+            try:
+                tmp.write_text(data, encoding="utf-8")
+                os.replace(tmp, self.path)
+                return
+            except OSError:
+                time.sleep(0.03)
+        try:
+            self.path.write_text(data, encoding="utf-8")
+        except OSError:
+            pass  # the live view skips one frame; the audit trail is unaffected
+
     def on_event(self, rec: dict) -> None:
         t, d = rec["type"], rec["data"]
         s = self.s
@@ -71,9 +88,7 @@ class Monitor:
         line = f"{rec['ts'][11:19]}  {t:<13} {_short(rec)}"
         self.recent.append(line)
         s["recent"] = list(self.recent)
-        tmp = self.path.with_suffix(".tmp")
-        tmp.write_text(json.dumps(s, indent=1), encoding="utf-8")
-        os.replace(tmp, self.path)
+        self._write_status(s)
         if not self.quiet and _short(rec) != "" or t in ("halted",):
             print(line, flush=True)
 
@@ -87,7 +102,11 @@ def watch(paths) -> None:
             if not p.exists():
                 print("No run yet. Start one with: python radarctl.py run")
             else:
-                s = json.loads(p.read_text(encoding="utf-8"))
+                try:
+                    s = json.loads(p.read_text(encoding="utf-8"))
+                except (OSError, ValueError):
+                    time.sleep(0.2)
+                    continue
                 kill = "ENGAGED" if paths.kill.exists() else "off"
                 print(f"RENEWAL RADAR  |  state: {s['state']}  |  kill switch: {kill}")
                 print(f"run {s['run']}  step {s['step']}  item {s['index']}/{s['total']}  current: {s['current']}")
