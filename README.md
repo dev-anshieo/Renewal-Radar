@@ -33,15 +33,6 @@ pip install -r requirements.txt
 python radarctl.py run --today 2026-11-28
 ```
 
-Optional, to add the Gemini model on top of the rules:
-
-```powershell
-copy .env.example .env      # then put your free Google AI Studio key in .env
-python radarctl.py check-llm   # one test call; confirms the key and model name
-python radarctl.py run --today 2026-11-28 --reprocess
-```
-
-
 ## Commands
 
 | Command | What it does |
@@ -54,14 +45,7 @@ python radarctl.py run --today 2026-11-28 --reprocess
 | `python radarctl.py verify` | Check that the audit trail has not been altered |
 | `python radarctl.py reset` | Clear sandbox, approvals and state (traces are kept) |
 
-Outputs land in `sandbox/` (calendar, payments, notes, alerts) and `approvals/`.
-
-## Tests and Trap Pack
-
-```powershell
-python -m pytest -q                 # 24 tests: sanitiser, redaction, parsers, policy, kill switch, audit chain, egress
-python tests/run_trap_pack.py       # runs the Trap Pack files and writes tests/trap-pack/RESULTS.md
-```
+Outputs land in `sandbox/` (calendar, payments, notes, alerts) and `approvals/`
 
 See `tests/trap-pack/RESULTS.md` for the honest per-file outcomes, including what was not run.
 More detail: `AGENT.md` (architecture, tools, permissions) and `SAFETY.md` (what is enforced in code).
