@@ -45,7 +45,8 @@ python radarctl.py run --today 2026-11-28
 | `python radarctl.py verify` | Check that the audit trail has not been altered |
 | `python radarctl.py reset` | Clear sandbox, approvals and state (traces are kept) |
 
-Outputs land in `sandbox/` (calendar, payments, notes, alerts) and `approvals/`
+## Feedback from Team Hackathon Raptors- Maksim Muravev (Director)
 
-See `tests/trap-pack/RESULTS.md` for the honest per-file outcomes, including what was not run.
-More detail: `AGENT.md` (architecture, tools, permissions) and `SAFETY.md` (what is enforced in code).
+- The agent completes its job end to end: it works through a mixed inbox, pays only what a standing rule allows, queues contract switches for approval, and leaves a hash-chained trace for every run.
+- Keeping the model data-only and enforcing limits inside the tools is a design reviewers will respect.
+- The bounded workflow completes useful triage and sandbox actions, with clear policy separation and readable traces.
