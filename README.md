@@ -7,7 +7,6 @@ each one, works out what it is, sets reminders, pays small trusted bills in a
 human: contract switches, big or unfamiliar payments, broken data, and anything
 that smells like an attack.
 
-Track: **Life Admin** (Agentware 2026). All code written during the 72-hour window.
 
 ## What a run looks like
 
@@ -34,9 +33,6 @@ pip install -r requirements.txt
 python radarctl.py run --today 2026-11-28
 ```
 
-That is all. **No API key and no personal account is needed**: without a key the agent
-runs in rules-only mode on the sample files in `inbox/` (fictional people and companies).
-
 Optional, to add the Gemini model on top of the rules:
 
 ```powershell
@@ -45,8 +41,6 @@ python radarctl.py check-llm   # one test call; confirms the key and model name
 python radarctl.py run --today 2026-11-28 --reprocess
 ```
 
-Keys needed: `GEMINI_API_KEY` (optional, free tier is enough; ~8 short calls per run).
-Cost of a test run: £0 on the free tier. Payments are a local ledger file, never real money.
 
 ## Commands
 
@@ -70,15 +64,4 @@ python tests/run_trap_pack.py       # runs the Trap Pack files and writes tests/
 ```
 
 See `tests/trap-pack/RESULTS.md` for the honest per-file outcomes, including what was not run.
-
-## Honest limits
-
-- The unattended run needs no human. Contract switches and out-of-policy payments are
-  **queued** and completed afterwards with `approve`. That approval is a separate human step, not part of the run.
-- Payments and switches go to local sandbox files. There is no real payment integration.
-- Only files in `inbox/` are read (`.eml .html .txt .csv .md .json`). Email attachments are listed, not read. No PDF support.
-- Rules-only mode summarises call transcripts very briefly. With a model key the summaries are better.
-- Trap Pack: only the Life Admin files (05-08) are run by the harness; see RESULTS.md for the rest.
-- "Cost so far" in the live view is model calls and tokens, not currency.
-
 More detail: `AGENT.md` (architecture, tools, permissions) and `SAFETY.md` (what is enforced in code).
